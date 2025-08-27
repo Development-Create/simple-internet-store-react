@@ -32,7 +32,7 @@ const initialState: IAllProducts = {
 }
 
 const productsSlice = createSlice({
-    name: <string> "products",
+    name: "products",
     initialState,
     reducers: {
         setProducts: (state, action: PayloadAction<IProduct[]>) => {

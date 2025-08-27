@@ -15,7 +15,6 @@ const Filter: React.FC = () => {
 
     const categories = useAppSelector((state: RootState) => state.categories.data) as ICategory[];
 
-    const selectedCategoryRedux = useAppSelector((state: RootState) => state.categories.choosen)
     const [selectedCategory, setSelectedCategory] = useState<string>("")
 
 
