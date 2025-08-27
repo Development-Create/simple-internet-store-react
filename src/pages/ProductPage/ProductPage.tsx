@@ -23,6 +23,22 @@ const ProductPage:React.FC = () => {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [product, setProduct] = useState<IProduct | null>(null)
 
+    const cart = localStorage.getItem("cart")
+
+    const addToCart = (productId: number) => {
+        const saved = localStorage.getItem("cart")
+        if (saved) {
+            const parsed = saved.split(",")
+            parsed.push(productId.toString())
+            localStorage.setItem("cart", parsed.join(","))
+        }
+
+        else {
+            const info = productId.toString() + ","
+            localStorage.setItem("cart", info)
+        }
+    }
+
     useEffect(() => {
         const getProduct = async () => {
             try {
@@ -92,7 +108,13 @@ const ProductPage:React.FC = () => {
         
     }, [product])
 
-    
+    const [, setTick] = useState(0);
+
+    const forceUpdate = () => {
+      setTick(tick => tick + 1);
+    };
+
+
     return (
         <>
             <div className="product-page container">
@@ -130,6 +152,7 @@ const ProductPage:React.FC = () => {
                                     <span className="current__price">{product?.price && (product?.price - (product?.price * product?.discountPercentage / 100)).toFixed(2)}$</span>
                                     <span className="old__price">{product?.price}$</span>
                                 </div>
+                                <button disabled={cart?.split(",").includes(product?.id.toString())} onClick={() => {addToCart(product!.id); forceUpdate()}}>{cart?.split(",").includes(product?.id.toString()) ? "Уже в корзине" : "Добавить в корзину"}</button>
                                 <p className="product__description">
                                     {product?.description}
                                 </p>

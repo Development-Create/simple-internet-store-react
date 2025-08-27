@@ -65,6 +65,31 @@
                     font-size: 18px;
                 }
             }
+
+            & button {
+                width: 100%;
+                max-width: 200px;
+                padding: 10px;
+                border-radius: 5px;
+                background-color: rgb(9, 173, 86);
+                color: white;
+                font-size: 16px;
+                cursor: pointer;
+
+                &:disabled {
+                    background-color: gray;
+                    cursor: not-allowed;
+                }
+
+                &:disabled:hover {
+                    background-color: gray;
+                }
+
+                &:hover {
+                    background-color: rgb(9, 173, 86, 0.8);
+                }
+            }
+
         }
 
         & .characteristics {
